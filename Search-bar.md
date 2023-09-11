@@ -17,7 +17,7 @@ You can search players by user ID
 
 ![Search by ID](https://github.com/dan63047/TetraStats/assets/44553627/15051e84-99d2-455d-bc63-e8acb87ad902)
 
-If you begin with `ds:` app will search player through discord user ID
+If you begin with `ds:`, app will search player through discord user ID
 
 ![Search by discord user ID](https://github.com/dan63047/TetraStats/assets/44553627/cd9db6e0-c139-4712-a010-52e1ec2dee9c)
 
