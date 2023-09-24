@@ -63,8 +63,9 @@ That metric shows, how fast you clearing lines
 
 `DS/S = (VS / 100) - (APM / 60)`
 
-
 `DS/S = [ ( attack + garbage lines cleared ) / pieces ] * PPS - APS`, where APS is attack per second
+
+I found a dependence from VS/APM `1.667 VS/APM = 0 DS/S` 
 
 #### [DS/P] Downstack per Piece
 #### [APP + DS/P] Summary of Attack per Piece and Downstack per Piece
