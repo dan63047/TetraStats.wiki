@@ -19,7 +19,7 @@ Every metric now gets compared with average value on your percentage rank. To de
 | White  | Not Available         |
 
 ### Leaderboard position indicator
-This small indicator shows your position on Tetra League leaderboard. If you high enough (№1000 or higher) and you're ranked. You will see precise position on it. That thing also have colors:
+This small indicator shows your position on Tetra League leaderboard. If you high enough (№1000 or higher) and you're ranked, you will see precise position on it. That thing also have colors:
 
 | Accent |  LB position  |
 |--------|---------------|
