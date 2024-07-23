@@ -124,14 +124,14 @@ TETR.IO is using a guideline scoring system with additions, which rewards player
 | Triple             | 500 * *Level*     |
 | Quad               | 800 * *Level*  |
 | Penta              | 1200 * *Level*  |
-| Penta+             | 1200 + 400 * (*Lines* - 5) * *Level*   |
+| Penta+             | (1200 + 400 * (*Lines* - 5)) * *Level*   |
 | T-spin zero        | 400 * *Level* |
 | T-spin single      | 800 * *Level* |
 | T-spin double      | 1200 * *Level* |
 | T-spin triple      | 1600 * *Level* |
 | T-spin quad        | 2600 * *Level* |
 | T-spin penta       | 3200 * *Level* |
-| T-spin penta+      | 3200 + 600 * (*Lines* - 5) * *Level*   |
+| T-spin penta+      | (3200 + 600 * (*Lines* - 5)) * *Level*   |
 | Mini T-spin zero   | 100 * *Level* |
 | Mini T-spin single | 200 * *Level* |
 | Mini T-spin double | 400 * *Level* |
