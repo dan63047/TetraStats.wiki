@@ -137,7 +137,7 @@ TETR.IO is using a guideline scoring system with additions, which rewards player
 | Mini T-spin double | 400 * *Level* |
 | Perfect Clear      | 3500 * *Level* |
 
-Where *Lines* means lines cleared by given lineclear. Combo adds `50 * (*Combo* - 1)` to the lineclear score and active BtB — +50% to the lineclear score.
+Where *Lines* means lines cleared by given lineclear. Combo adds `50 * (Combo - 1) * level` to the lineclear score and active BtB — +50% to the lineclear score.
 #### Score per piece
 Ratio of score on placed pieces. Efficiency metric for singleplayer modes
 ### Finesse
