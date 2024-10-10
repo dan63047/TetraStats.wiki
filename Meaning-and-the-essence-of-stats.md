@@ -184,7 +184,7 @@ Do notice, that `srarea` and `statrank` was calculated back in Est. TR calculati
 
 Are those calculations accurate? Depends on what we accept for APM, PPS and VS values. Round stats — probably. Averages of 10 last games — i don't think so, since your playstyle can vary depending on your opponent and skill.
 
-Since those values usually very small (between 0 and 1), Tetra Stats shows them as percentiles. But that doesn't mean that you can have, for example, opener >1.
+Since those values usually very small (between 0 and 1), Tetra Stats shows them as percentiles. But that doesn't mean that you can't have, for example, opener >1.
 
 ## Singleplayer stats
 In singleplayer player can't send garbage (except zen)(engine still count attack anyway). So, in 40 lines, blitz, zen and custom game we stick with these metrics:
