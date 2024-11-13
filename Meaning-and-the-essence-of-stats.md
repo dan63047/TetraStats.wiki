@@ -138,7 +138,7 @@ Now, estimated glicko:
 
 `estglicko = 0.000013*pow(ntemp, 3) - 0.0196 *pow(ntemp, 2) + (12.645*ntemp)-1005.4`
 
-And finnaly — estimated TR:
+And finally — estimated TR:
 
 `esttr = 25000 / (1 + pow(10, (((1500-estglicko)*pi)/sqrt(((3*pow(ln10, 2))*pow(60, 2))+(2500*((64*pow(pi,2))+(147*pow(ln10, 2))))))))`
 
