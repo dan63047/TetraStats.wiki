@@ -68,6 +68,10 @@ Only the metrics listed above are available for calculations.
 
 That's a ratio of attack to number of placed pieces. Basically, an efficiency metric.
 
+If only APM and PPS available, it can be calculated with this formula:
+
+`APP = APM / (PPS * 60);`
+
 #### [VS/APM] Versus Score per Attack per Minute
 
 That's a ratio of versus score to attack per minute. By looking at this metric, you can quickly tell if player is opener main (has low vs/apm) or inf. downstacker (high vs/apm). Minimum possible value is 5/3 VS/APM
