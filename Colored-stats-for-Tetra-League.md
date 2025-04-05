@@ -1,4 +1,4 @@
-Can you agree, that just looking at numbers is... dumb? So, with this feature you can instantly tell how well you doing in tetra league. That feature is on by default, you can find it in Settings -> General -> Compare TL Stats with rank averages.
+Can you agree, that just looking at numbers is... dumb? So, with this feature you can instantly tell how well you doing in tetra league. That feature is on by default, you can find it in Settings -> General -> Compare TL Stats with rank averages. You can hover cursor over stat to see average value for your rank.
 
 ![изображение](https://github.com/user-attachments/assets/859676b9-6d98-409d-a9f9-c7ca5a8b3bcb)
 
