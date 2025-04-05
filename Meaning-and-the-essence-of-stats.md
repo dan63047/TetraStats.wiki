@@ -8,14 +8,30 @@ In TETR.IO, there is a variety of stats. But what are they all mean? Let's figur
 ## Multiplayer stats
 ### Calculated by game
 #### [TR] Tetra Rating
+Main metric, that supposed to show the true skill of player. In second season of Tetra League, osk (or that one particular League of Legends player idk) invented their own formula. Median was moved from 12500 to 10000 TR, leaving a lot more space for higher ranks to climb. RD pulls your TR towards the median (the more RD you have, more noticeable it is). Also, if you have less, than 18 wins, that also will affect your TR negatively.
 
-Main metric, that supposed to show the true skill of player. In second season of Tetra League, osk (or that one particular League of Legends player idk) invented their own (yet proprietary) formula. Publicly known, that median was moved from 12500 to 10000 TR, leaving a lot more space for higher ranks to climb. It does not depends on GLIXARE anymore. Also was noticed, that RD have heavier impact on your rating, than before.
+TR only updates after each match and does not updates when RD decaying.
+
+TR function looks like this:
+```js
+function TR(rating, rd, wincount) {
+    const F = Math.min(1, 0.5 + 0.5 * (wincount / 18)); // Falloff   - pulls the graph down
+    const D = 1 + (60 - rd) / 1500;                     // Deviation - 1+\frac{60-D}{1500}
+    const B = 1.56;
+    const C = 0.86;
+    const v = 0.87646605;
+    const w = 0.25;  // Constants for the two curves
+
+    // \frac{22000}{\left(1+e^{-EB\left(\frac{x-1500}{500}\right)}\right)^{\frac{1}{v\cdot F}}}+\frac{3000}{\left(1+e^{-EC\left(\frac{x-2000}{500}\right)}\right)^{\frac{1}{w\cdot F^{2}}}}
+    return (22000 / ((1 + (Math.E ** (-D * B * ((rating - 1500) / 500)))) ** (1/(v*F)))) + (3000 / ((1 + (Math.E ** (-D * C * ((rating - 2000) / 500)))) ** (1/(w*(F ** 2)))));
+}
+```
+[Source](https://discord.com/channels/673303546107658242/1260605501754839060/1356615088509026466)
 
 #### [GLIXARE] GLIXARE
 GLIXARE shows your chance of winning against average player (which is considered to have 1500 GLICKO with 350 RD). It's based on GLICKO-2 win probability equation. More info you can found [here](https://www.smogon.com/forums/threads/gxe-glixare-a-much-better-way-of-estimating-a-players-overall-rating-than-shoddys-cre.51169/).
 
 #### [S1 TR] Season 1-like Tetra Rating
-
 Formula, that was used for the first season of Tetra League. It's based on GLIXARE. So, S1 TR actually shows your chance of winning against average player, which is considered to have 1500 GLICKO with 350 RD (= 12500 S1 TR). Before GLIXARE being added as a stat for Tetra League, TR was calculated with this formula:
 
 `S1 TR = 25000 / (1 + 10^(((1500 - GLICKO) * pi / sqrt(3 * ln(10)^2 * RD^2 + 2500 * (64 * pi^2 + 147 * ln(10)^2)))))`
