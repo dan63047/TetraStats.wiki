@@ -12,6 +12,11 @@ Main metric, that supposed to show the true skill of player. In second season of
 
 TR only updates after each match and does not updates when RD decaying.
 
+TR formula looks like this:
+```math
+\frac{22000}{\left(1+e^{-EB\left(\frac{x-1500}{500}\right)}\right)^{\frac{1}{v\cdot F}}}+\frac{3000}{\left(1+e^{-EC\left(\frac{x-2000}{500}\right)}\right)^{\frac{1}{w\cdot F^{2}}}}
+```
+
 TR function looks like this:
 ```js
 function TR(rating, rd, wincount) {
@@ -22,7 +27,6 @@ function TR(rating, rd, wincount) {
     const v = 0.87646605;
     const w = 0.25;  // Constants for the two curves
 
-    // \frac{22000}{\left(1+e^{-EB\left(\frac{x-1500}{500}\right)}\right)^{\frac{1}{v\cdot F}}}+\frac{3000}{\left(1+e^{-EC\left(\frac{x-2000}{500}\right)}\right)^{\frac{1}{w\cdot F^{2}}}}
     return (22000 / ((1 + (Math.E ** (-D * B * ((rating - 1500) / 500)))) ** (1/(v*F)))) + (3000 / ((1 + (Math.E ** (-D * C * ((rating - 2000) / 500)))) ** (1/(w*(F ** 2)))));
 }
 ```
