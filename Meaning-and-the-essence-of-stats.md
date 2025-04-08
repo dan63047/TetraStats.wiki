@@ -14,7 +14,7 @@ TR only updates after each match and does not updates when RD decaying.
 
 TR formula looks like this:
 ```math
-\frac{22000}{\left(1+e^{-EB\left(\frac{x-1500}{500}\right)}\right)^{\frac{1}{v\cdot F}}}+\frac{3000}{\left(1+e^{-EC\left(\frac{x-2000}{500}\right)}\right)^{\frac{1}{w\cdot F^{2}}}}
+TR = \frac{22000}{\left(1+e^{-EB\left(\frac{x-1500}{500}\right)}\right)^{\frac{1}{v\cdot F}}}+\frac{3000}{\left(1+e^{-EC\left(\frac{x-2000}{500}\right)}\right)^{\frac{1}{w\cdot F^{2}}}}
 ```
 
 TR function looks like this:
@@ -33,14 +33,20 @@ function TR(rating, rd, wincount) {
 [Source](https://discord.com/channels/673303546107658242/1260605501754839060/1356615088509026466)
 
 #### [GLIXARE] GLIXARE
-GLIXARE shows your chance of winning against average player (which is considered to have 1500 GLICKO with 350 RD). It's based on GLICKO-2 win probability equation. More info you can found [here](https://www.smogon.com/forums/threads/gxe-glixare-a-much-better-way-of-estimating-a-players-overall-rating-than-shoddys-cre.51169/).
+GLIXARE shows your chance of winning against average player (which is considered to have 1500 GLICKO). It's based on GLICKO-2 win probability equation. More info you can found [here](https://www.smogon.com/forums/threads/gxe-glixare-a-much-better-way-of-estimating-a-players-overall-rating-than-shoddys-cre.51169/).
+
+The formula itself looks like this:
+
+```math
+\text{GLIXARE} = \frac{10000}{1 + 10^{\frac{(1500 - R)\pi}{\sqrt{3 \ln^2(10) \mathrm{RD}^2 + 2500 \left(64\pi^2 + 147 \ln^2(10)\right)}}}}/100
+```
+
+where R - your GLICKO rating and RD - your rating deviation
 
 #### [S1 TR] Season 1-like Tetra Rating
 Formula, that was used for the first season of Tetra League. It's based on GLIXARE. So, S1 TR actually shows your chance of winning against average player, which is considered to have 1500 GLICKO with 350 RD (= 12500 S1 TR). Before GLIXARE being added as a stat for Tetra League, TR was calculated with this formula:
 
 `S1 TR = 25000 / (1 + 10^(((1500 - GLICKO) * pi / sqrt(3 * ln(10)^2 * RD^2 + 2500 * (64 * pi^2 + 147 * ln(10)^2)))))`
-
-The only differences from GLIXARE formula is that 25000 was 10000 in GLIXARE formula and whole equation was rounded and divided on 100.
 
 But now, with GLIXARE available, calculation become much simplier:
 
@@ -76,7 +82,10 @@ That's also easy. It's a measurement of speed. It's just a ratio of placed piece
 
 That metric was invented by garbo, accepted by osk and promoted in game, as "general indicator of skill". It calculated with this formula: 
 
-`VS = [ ( attack + garbage lines cleared ) / pieces ] * PPS * 100`, where constant of 100 here is just for scale. 
+```math
+\text{VS} = \frac{A + G}{P} \cdot \text{PPS} \cdot 100
+```
+where A - attack, G - garbage lines cleared and P - pieces. Constant of 100 here is just for scale. 
 
 That metric encourages player for using garbage lines in attacks, as well, as playing efficiently.
 
